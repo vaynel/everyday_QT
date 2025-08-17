@@ -1,29 +1,18 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { Tabs } from 'expo-router';
+import '../assets/css/global.css'; // ✅ Tailwind 스타일 주입
+import { queryClient } from '../lib/query';
 
-import { useColorScheme } from '@/hooks/useColorScheme';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <Tabs screenOptions={{ headerShown: false }}>
+        <Tabs.Screen name="(tabs)/index" options={{ title: '홈' }} />
+        <Tabs.Screen name="(tabs)/checkin" options={{ title: '기록' }} />
+        <Tabs.Screen name="(tabs)/history" options={{ title: '히스토리' }} />
+        <Tabs.Screen name="(tabs)/settings" options={{ title: '설정' }} />
+      </Tabs>
+    </QueryClientProvider>
   );
 }
